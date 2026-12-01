@@ -9,9 +9,11 @@ import * as path from "node:path";
 
 const ENTRY = "Why";
 
-// Gate self-check: entry.txt must be 1–16 characters, exactly one word.
-if (ENTRY.length < 1 || ENTRY.length > 16) {
-  throw new Error(`ENTRY must be 1–16 characters, got ${ENTRY.length}`);
+// Gate self-check: entry.txt must be 1–MAX_CHARS characters, exactly one word.
+const MAX_CHARS = 16;
+
+if (ENTRY.length < 1 || ENTRY.length > MAX_CHARS) {
+  throw new Error(`ENTRY must be 1–${MAX_CHARS} characters, got ${ENTRY.length}`);
 }
 if (/\s/.test(ENTRY)) {
   throw new Error("ENTRY must be exactly one word (no whitespace)");
