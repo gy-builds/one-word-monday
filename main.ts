@@ -1,0 +1,22 @@
+// One Word Monday — make.fun bounty
+// https://make.fun/bounty/u-aldy998-one-word-monday-5ee29a92
+// Entry: "Why" (3 characters, exactly one word)
+// Deterministic: no input, no network, no clock, no randomness.
+// Writes the entry to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output).
+
+import * as fs from "node:fs";
+import * as path from "node:path";
+
+const ENTRY = "Why";
+
+// Gate self-check: entry.txt must be 1–16 characters, exactly one word.
+if (ENTRY.length < 1 || ENTRY.length > 16) {
+  throw new Error(`ENTRY must be 1–16 characters, got ${ENTRY.length}`);
+}
+if (/\s/.test(ENTRY)) {
+  throw new Error("ENTRY must be exactly one word (no whitespace)");
+}
+
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+fs.mkdirSync(outDir, { recursive: true });
+fs.writeFileSync(path.join(outDir, "entry.txt"), ENTRY, "utf8");
